@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | International Photography Awards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-left">
+            <a href="../index.html" class="auth-logo">
+                <span class="logo-mark">◉</span>
+                <span class="logo-text">IPA</span>
+            </a>
+            <div class="auth-hero">
+                <h1>Únete a la élite fotográfica</h1>
+                <p>Compite con los mejores fotógrafos del mundo por $100,000 en premios</p>
+            </div>
+            <div class="auth-benefits">
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Exposición internacional</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Jurado de clase mundial</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Certificación oficial</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h2 class="auth-title">Crear Cuenta</h2>
+                <p class="auth-subtitle">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" required 
+                                   placeholder="Tu nombre" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">País</label>
+                            <select id="country" name="country" required>
+                                <option value="">Selecciona...</option>
+                                <option value="AR">Argentina</option>
+                                <option value="BR">Brasil</option>
+                                <option value="CL">Chile</option>
+                                <option value="CO">Colombia</option>
+                                <option value="ES">España</option>
+                                <option value="MX">México</option>
+                                <option value="PE">Perú</option>
+                                <option value="US">Estados Unidos</option>
+                                <option value="OT">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="tu@email.com" autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                        <span class="form-hint">Debe tener al menos 6 caracteres</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">Biografía (opcional)</label>
+                        <textarea id="bio" name="bio" rows="3" 
+                                  placeholder="Cuéntanos sobre ti y tu trabajo..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label checkbox-label--full">
+                            <input type="checkbox" name="terms" required>
+                            <span>Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <span class="btn-text">Crear Cuenta</span>
+                        <span class="btn-loader" style="display: none;">Creando...</span>
+                    </button>
+                </form>
+                
+                <div id="authMessage" class="auth-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Redirigir si ya está logueado
+        if (Auth.isLoggedIn()) {
+            window.location.href = 'dashboard.html';
+        }
+        
+        // Register form
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoader = btn.querySelector('.btn-loader');
+            const messageEl = document.getElementById('authMessage');
+            
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+            messageEl.style.display = 'none';
+            
+            const userData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                country: document.getElementById('country').value,
+                bio: document.getElementById('bio').value
+            };
+            
+            const result = await Auth.register(userData);
+            
+            if (result.success) {
+                messageEl.textContent = '¡Cuenta creada exitosamente! Redirigiendo...';
+                messageEl.className = 'auth-message auth-message--success';
+                messageEl.style.display = 'block';
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                messageEl.textContent = result.error;
+                messageEl.className = 'auth-message auth-message--error';
+                messageEl.style.display = 'block';
+                
+                btn.disabled = false;
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

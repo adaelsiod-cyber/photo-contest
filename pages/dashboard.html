@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta | International Photography Awards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav nav--dashboard" id="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <span class="logo-mark">◉</span>
+                <span class="logo-text">IPA</span>
+            </a>
+            <div class="nav-user">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn--outline-dark btn--small">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="sidebar-link active" data-section="overview">
+                        <span class="sidebar-icon">📊</span>
+                        <span>Resumen</span>
+                    </a>
+                    <a href="#photos" class="sidebar-link" data-section="photos">
+                        <span class="sidebar-icon">📷</span>
+                        <span>Mis Fotos</span>
+                    </a>
+                    <a href="#upload" class="sidebar-link" data-section="upload">
+                        <span class="sidebar-icon">⬆️</span>
+                        <span>Subir Foto</span>
+                    </a>
+                    <a href="#payments" class="sidebar-link" data-section="payments">
+                        <span class="sidebar-icon">💳</span>
+                        <span>Pagos</span>
+                    </a>
+                    <a href="#profile" class="sidebar-link" data-section="profile">
+                        <span class="sidebar-icon">👤</span>
+                        <span>Perfil</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Content -->
+            <div class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview" class="dashboard-section active">
+                    <h1 class="dashboard-title">Resumen</h1>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-card-value" id="statPhotos">0</span>
+                            <span class="stat-card-label">Fotos subidas</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-card-value" id="statPaid">0</span>
+                            <span class="stat-card-label">Fotos pagadas</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-card-value" id="statScore">-</span>
+                            <span class="stat-card-label">Mejor puntuación</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-card-value" id="statSpent">$0</span>
+                            <span class="stat-card-label">Total invertido</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Próximos pasos</h3>
+                        <div class="next-steps">
+                            <div class="step" id="stepUpload">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <span class="step-title">Sube tus mejores fotos</span>
+                                    <span class="step-desc">Puedes subir hasta 10 fotografías</span>
+                                </div>
+                                <a href="#upload" class="btn btn--primary btn--small">Subir</a>
+                            </div>
+                            <div class="step" id="stepPay">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <span class="step-title">Realiza el pago</span>
+                                    <span class="step-desc">Early bird: $25 por foto</span>
+                                </div>
+                                <a href="#payments" class="btn btn--outline-dark btn--small">Ver</a>
+                            </div>
+                            <div class="step step--completed">
+                                <span class="step-number">✓</span>
+                                <div class="step-content">
+                                    <span class="step-title">Completa tu perfil</span>
+                                    <span class="step-desc">Información actualizada</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Mis fotos recientes</h3>
+                        <div id="recentPhotos" class="recent-photos">
+                            <p class="empty-state">Aún no has subido fotos. <a href="#upload">Sube tu primera foto</a></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Photos Section -->
+                <section id="photos" class="dashboard-section">
+                    <h1 class="dashboard-title">Mis Fotos</h1>
+                    <div id="myPhotosGrid" class="my-photos-grid">
+                        <p class="empty-state">No tienes fotos subidas. <a href="#upload">Sube tu primera foto</a></p>
+                    </div>
+                </section>
+
+                <!-- Upload Section -->
+                <section id="upload" class="dashboard-section">
+                    <h1 class="dashboard-title">Subir Foto</h1>
+                    
+                    <div class="upload-container">
+                        <div id="uploadDropzone" class="upload-dropzone">
+                            <span class="upload-icon">📤</span>
+                            <p class="upload-text">Arrastra tu foto aquí o haz clic para seleccionar</p>
+                            <p class="upload-hint">JPG, PNG o TIFF. Máximo 10MB.</p>
+                            <input type="file" id="uploadInput" accept=".jpg,.jpeg,.png,.tiff" hidden>
+                        </div>
+                        
+                        <div id="uploadPreview" class="upload-preview" style="display: none;">
+                            <img id="previewImage" src="" alt="Preview">
+                            <button id="removePreview" class="remove-preview">&times;</button>
+                        </div>
+                        
+                        <form id="uploadForm" class="upload-form" style="display: none;">
+                            <div class="form-group">
+                                <label for="photoTitle">Título de la obra</label>
+                                <input type="text" id="photoTitle" required placeholder="Ej: Amanecer en París">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="photoCategory">Categoría</label>
+                                <select id="photoCategory" required>
+                                    <option value="">Selecciona una categoría</option>
+                                    <option value="portrait">Retrato</option>
+                                    <option value="landscape">Paisaje</option>
+                                    <option value="street">Street</option>
+                                    <option value="nature">Naturaleza</option>
+                                    <option value="architecture">Arquitectura</option>
+                                    <option value="fineart">Fine Art</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="photoDescription">Descripción (opcional)</label>
+                                <textarea id="photoDescription" rows="3" placeholder="Cuéntanos la historia detrás de esta foto..."></textarea>
+                            </div>
+                            
+                            <div class="upload-price">
+                                <span class="price-label">Precio:</span>
+                                <span class="price-value" id="uploadPrice">$25</span>
+                                <span class="price-note">Early bird hasta Mar 31</span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary btn--full">
+                                <span class="btn-text">Subir y Pagar</span>
+                                <span class="btn-loader" style="display: none;">Procesando...</span>
+                            </button>
+                        </form>
+                        
+                        <div id="uploadMessage" class="auth-message" style="display: none;"></div>
+                    </div>
+                </section>
+
+                <!-- Payments Section -->
+                <section id="payments" class="dashboard-section">
+                    <h1 class="dashboard-title">Historial de Pagos</h1>
+                    <div class="dashboard-card">
+                        <div id="paymentsList" class="payments-list">
+                            <p class="empty-state">No tienes pagos registrados</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile" class="dashboard-section">
+                    <h1 class="dashboard-title">Mi Perfil</h1>
+                    <div class="dashboard-card">
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileName">Nombre</label>
+                                    <input type="text" id="profileName" name="name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail">Email</label>
+                                    <input type="email" id="profileEmail" name="email" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileCountry">País</label>
+                                <select id="profileCountry" name="country">
+                                    <option value="">Selecciona...</option>
+                                    <option value="AR">Argentina</option>
+                                    <option value="BR">Brasil</option>
+                                    <option value="CL">Chile</option>
+                                    <option value="CO">Colombia</option>
+                                    <option value="ES">España</option>
+                                    <option value="MX">México</option>
+                                    <option value="PE">Perú</option>
+                                    <option value="US">Estados Unidos</option>
+                                    <option value="OT">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileBio">Biografía</label>
+                                <textarea id="profileBio" name="bio" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn--primary">Guardar Cambios</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Verificar autenticación
+        if (!Auth.isLoggedIn()) {
+            window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+        }
+        
+        // Mostrar nombre de usuario
+        document.getElementById('userName').textContent = Auth.currentUser.name;
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            Auth.logout();
+        });
+        
+        // Navegación entre secciones
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                
+                // Actualizar links activos
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Mostrar sección
+                document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+                
+                // Cargar datos específicos
+                if (section === 'photos') loadMyPhotos();
+                if (section === 'payments') loadPayments();
+            });
+        });
+        
+        // Cargar estadísticas
+        function loadStats() {
+            const photos = DB.getPhotosByUser(Auth.currentUser.id);
+            const payments = DB.getPaymentsByUser(Auth.currentUser.id);
+            
+            const paidPhotos = photos.filter(p => p.isPaid);
+            const totalSpent = payments
+                .filter(p => p.status === 'completed')
+                .reduce((sum, p) => sum + p.amount, 0);
+            
+            const bestScore = photos.length > 0 
+                ? Math.max(...photos.map(p => p.averageScore || 0))
+                : 0;
+            
+            document.getElementById('statPhotos').textContent = photos.length;
+            document.getElementById('statPaid').textContent = paidPhotos.length;
+            document.getElementById('statScore').textContent = bestScore > 0 ? bestScore : '-';
+            document.getElementById('statSpent').textContent = '$' + totalSpent;
+            
+            // Actualizar pasos
+            if (photos.length > 0) {
+                document.getElementById('stepUpload').classList.add('step--completed');
+            }
+            if (paidPhotos.length > 0) {
+                document.getElementById('stepPay').classList.add('step--completed');
+            }
+        }
+        
+        // Cargar fotos recientes
+        function loadRecentPhotos() {
+            const photos = DB.getPhotosByUser(Auth.currentUser.id)
+                .slice(0, 3);
+            
+            const container = document.getElementById('recentPhotos');
+            
+            if (photos.length === 0) {
+                container.innerHTML = '<p class="empty-state">Aún no has subido fotos. <a href="#upload">Sube tu primera foto</a></p>';
+                return;
+            }
+            
+            container.innerHTML = photos.map(photo => `
+                <div class="recent-photo-card">
+                    <img src="${photo.thumbnailUrl}" alt="${photo.title}">
+                    <div class="recent-photo-info">
+                        <span class="recent-photo-title">${photo.title}</span>
+                        <span class="recent-photo-status ${photo.isPaid ? 'paid' : 'pending'}">
+                            ${photo.isPaid ? '✓ Pagada' : '⏳ Pendiente de pago'}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Cargar mis fotos
+        function loadMyPhotos() {
+            const photos = DB.getPhotosByUser(Auth.currentUser.id);
+            const container = document.getElementById('myPhotosGrid');
+            
+            if (photos.length === 0) {
+                container.innerHTML = '<p class="empty-state">No tienes fotos subidas. <a href="#upload">Sube tu primera foto</a></p>';
+                return;
+            }
+            
+            container.innerHTML = photos.map(photo => `
+                <div class="my-photo-card">
+                    <div class="my-photo-image">
+                        <img src="${photo.thumbnailUrl}" alt="${photo.title}">
+                        ${!photo.isPaid ? '<span class="photo-badge unpaid">Pendiente</span>' : ''}
+                    </div>
+                    <div class="my-photo-details">
+                        <h4>${photo.title}</h4>
+                        <p class="photo-category">${CONFIG.CATEGORIES.find(c => c.id === photo.category)?.name || photo.category}</p>
+                        <div class="photo-meta">
+                            <span class="photo-score">${photo.averageScore > 0 ? '★ ' + photo.averageScore : 'Sin votos'}</span>
+                            <span class="photo-date">${new Date(photo.uploadedAt).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Cargar pagos
+        function loadPayments() {
+            const payments = DB.getPaymentsByUser(Auth.currentUser.id)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            const container = document.getElementById('paymentsList');
+            
+            if (payments.length === 0) {
+                container.innerHTML = '<p class="empty-state">No tienes pagos registrados</p>';
+                return;
+            }
+            
+            container.innerHTML = payments.map(payment => `
+                <div class="payment-item">
+                    <div class="payment-info">
+                        <span class="payment-id">#${payment.id.slice(-6)}</span>
+                        <span class="payment-date">${new Date(payment.createdAt).toLocaleDateString()}</span>
+                    </div>
+                    <div class="payment-amount">
+                        $${payment.amount} ${payment.currency}
+                    </div>
+                    <span class="payment-status status-${payment.status}">
+                        ${payment.status === 'completed' ? '✓ Completado' : 
+                          payment.status === 'pending' ? '⏳ Pendiente' : '✗ Fallido'}
+                    </span>
+                </div>
+            `).join('');
+        }
+        
+        // Upload functionality
+        const uploadDropzone = document.getElementById('uploadDropzone');
+        const uploadInput = document.getElementById('uploadInput');
+        const uploadPreview = document.getElementById('uploadPreview');
+        const previewImage = document.getElementById('previewImage');
+        const uploadForm = document.getElementById('uploadForm');
+        let selectedFile = null;
+        
+        uploadDropzone.addEventListener('click', () => uploadInput.click());
+        
+        uploadDropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadDropzone.classList.add('dragover');
+        });
+        
+        uploadDropzone.addEventListener('dragleave', () => {
+            uploadDropzone.classList.remove('dragover');
+        });
+        
+        uploadDropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadDropzone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) handleFileSelect(files[0]);
+        });
+        
+        uploadInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+        
+        function handleFileSelect(file) {
+            const validation = PhotoUpload.validateFile(file);
+            if (!validation.valid) {
+                alert(validation.error);
+                return;
+            }
+            
+            selectedFile = file;
+            
+            PhotoUpload.createPreview(file).then(preview => {
+                previewImage.src = preview;
+                uploadDropzone.style.display = 'none';
+                uploadPreview.style.display = 'block';
+                uploadForm.style.display = 'block';
+            });
+        }
+        
+        document.getElementById('removePreview').addEventListener('click', () => {
+            selectedFile = null;
+            uploadInput.value = '';
+            uploadDropzone.style.display = 'block';
+            uploadPreview.style.display = 'none';
+            uploadForm.style.display = 'none';
+        });
+        
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!selectedFile) {
+                alert('Selecciona una foto primero');
+                return;
+            }
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoader = btn.querySelector('.btn-loader');
+            
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+            
+            const metadata = {
+                title: document.getElementById('photoTitle').value,
+                category: document.getElementById('photoCategory').value,
+                description: document.getElementById('photoDescription').value
+            };
+            
+            const result = await PhotoUpload.upload(selectedFile, metadata);
+            
+            if (result.success) {
+                alert('¡Foto subida y pagada exitosamente!');
+                window.location.reload();
+            } else {
+                alert(result.error || 'Error al procesar el pago');
+                btn.disabled = false;
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+            }
+        });
+        
+        // Cargar perfil
+        document.getElementById('profileName').value = Auth.currentUser.name;
+        document.getElementById('profileEmail').value = Auth.currentUser.email;
+        document.getElementById('profileCountry').value = Auth.currentUser.country || '';
+        document.getElementById('profileBio').value = Auth.currentUser.bio || '';
+        
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const updates = {
+                name: document.getElementById('profileName').value,
+                country: document.getElementById('profileCountry').value,
+                bio: document.getElementById('profileBio').value
+            };
+            
+            DB.updateUser(Auth.currentUser.id, updates);
+            Auth.currentUser = { ...Auth.currentUser, ...updates };
+            localStorage.setItem(CONFIG.DB.KEYS.SESSION, JSON.stringify(Auth.currentUser));
+            
+            alert('Perfil actualizado exitosamente');
+        });
+        
+        // Inicializar
+        loadStats();
+        loadRecentPhotos();
+    </script>
+</body>
+</html>

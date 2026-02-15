@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | IPA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <nav class="nav nav--dashboard" id="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <span class="logo-mark">◉</span>
+                <span class="logo-text">IPA Admin</span>
+            </a>
+            <div class="nav-user">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn--outline-dark btn--small">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="sidebar-link active" data-section="overview">
+                        <span class="sidebar-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#users" class="sidebar-link" data-section="users">
+                        <span class="sidebar-icon">👥</span>
+                        <span>Usuarios</span>
+                    </a>
+                    <a href="#photos" class="sidebar-link" data-section="photos">
+                        <span class="sidebar-icon">📷</span>
+                        <span>Fotos</span>
+                    </a>
+                    <a href="#payments" class="sidebar-link" data-section="payments">
+                        <span class="sidebar-icon">💰</span>
+                        <span>Pagos</span>
+                    </a>
+                    <a href="#ranking" class="sidebar-link" data-section="ranking">
+                        <span class="sidebar-icon">🏆</span>
+                        <span>Ranking</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <div class="dashboard-content">
+                <!-- Overview -->
+                <section id="overview" class="dashboard-section active">
+                    <h1 class="dashboard-title">Panel de Administración</h1>
+                    
+                    <div class="admin-stats">
+                        <div class="admin-stat-card">
+                            <span class="admin-stat-icon">👤</span>
+                            <div class="admin-stat-info">
+                                <span class="admin-stat-value" id="statTotalUsers">0</span>
+                                <span class="admin-stat-label">Fotógrafos</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="admin-stat-icon">📷</span>
+                            <div class="admin-stat-info">
+                                <span class="admin-stat-value" id="statTotalPhotos">0</span>
+                                <span class="admin-stat-label">Fotos</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="admin-stat-icon">✓</span>
+                            <div class="admin-stat-info">
+                                <span class="admin-stat-value" id="statPaidPhotos">0</span>
+                                <span class="admin-stat-label">Pagadas</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="admin-stat-icon">💵</span>
+                            <div class="admin-stat-info">
+                                <span class="admin-stat-value" id="statRevenue">$0</span>
+                                <span class="admin-stat-label">Ingresos</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="admin-stat-icon">⚖️</span>
+                            <div class="admin-stat-info">
+                                <span class="admin-stat-value" id="statVotes">0</span>
+                                <span class="admin-stat-label">Votos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Acciones Rápidas</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn--primary" onclick="exportData('users')">
+                                Exportar Usuarios
+                            </button>
+                            <button class="btn btn--primary" onclick="exportData('photos')">
+                                Exportar Fotos
+                            </button>
+                            <button class="btn btn--primary" onclick="exportData('payments')">
+                                Exportar Pagos
+                            </button>
+                            <button class="btn btn--outline-dark" onclick="exportData('all')">
+                                Exportar Todo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Fotos Recientes</h3>
+                        <div id="recentPhotosTable" class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Foto</th>
+                                        <th>Título</th>
+                                        <th>Fotógrafo</th>
+                                        <th>Categoría</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentPhotosBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users -->
+                <section id="users" class="dashboard-section">
+                    <h1 class="dashboard-title">Gestión de Usuarios</h1>
+                    <div class="dashboard-card">
+                        <div class="table-toolbar">
+                            <input type="text" id="userSearch" placeholder="Buscar usuario..." class="search-input">
+                        </div>
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>País</th>
+                                        <th>Rol</th>
+                                        <th>Fotos</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Photos -->
+                <section id="photos" class="dashboard-section">
+                    <h1 class="dashboard-title">Todas las Fotos</h1>
+                    <div class="dashboard-card">
+                        <div class="table-toolbar">
+                            <select id="photoFilter" class="filter-select">
+                                <option value="all">Todas las fotos</option>
+                                <option value="pending">Pendientes de pago</option>
+                                <option value="paid">Pagadas</option>
+                            </select>
+                        </div>
+                        <div id="allPhotosGrid" class="admin-photos-grid">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payments -->
+                <section id="payments" class="dashboard-section">
+                    <h1 class="dashboard-title">Historial de Pagos</h1>
+                    <div class="dashboard-card">
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Usuario</th>
+                                        <th>Monto</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ranking -->
+                <section id="ranking" class="dashboard-section">
+                    <h1 class="dashboard-title">Ranking por Categoría</h1>
+                    <div class="ranking-tabs">
+                        <button class="ranking-tab active" data-category="all">General</button>
+                        <button class="ranking-tab" data-category="portrait">Retrato</button>
+                        <button class="ranking-tab" data-category="landscape">Paisaje</button>
+                        <button class="ranking-tab" data-category="street">Street</button>
+                        <button class="ranking-tab" data-category="nature">Naturaleza</button>
+                        <button class="ranking-tab" data-category="architecture">Arquitectura</button>
+                        <button class="ranking-tab" data-category="fineart">Fine Art</button>
+                    </div>
+                    <div id="rankingContent" class="ranking-content">
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Verificar admin
+        if (!Auth.isAdmin()) {
+            alert('Acceso denegado');
+            window.location.href = '../index.html';
+        }
+        
+        document.getElementById('userName').textContent = Auth.currentUser.name;
+        document.getElementById('logoutBtn').addEventListener('click', () => Auth.logout());
+        
+        // Navegación
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+                
+                if (section === 'users') loadUsers();
+                if (section === 'photos') loadAllPhotos();
+                if (section === 'payments') loadAllPayments();
+                if (section === 'ranking') loadRanking('all');
+            });
+        });
+        
+        // Cargar estadísticas
+        function loadStats() {
+            const stats = Admin.getDashboardStats();
+            document.getElementById('statTotalUsers').textContent = stats.totalUsers;
+            document.getElementById('statTotalPhotos').textContent = stats.totalPhotos;
+            document.getElementById('statPaidPhotos').textContent = stats.photosPaid;
+            document.getElementById('statRevenue').textContent = '$' + stats.totalRevenue;
+            document.getElementById('statVotes').textContent = stats.totalVotes;
+        }
+        
+        // Cargar fotos recientes
+        function loadRecentPhotos() {
+            const photos = DB.getPhotos()
+                .slice(-10)
+                .reverse();
+            
+            const tbody = document.getElementById('recentPhotosBody');
+            tbody.innerHTML = photos.map(photo => {
+                const user = DB.getUserById(photo.userId);
+                return `
+                    <tr>
+                        <td><img src="${photo.thumbnailUrl}" alt="" class="table-thumb"></td>
+                        <td>${photo.title}</td>
+                        <td>${user?.name || 'Unknown'}</td>
+                        <td>${photo.category}</td>
+                        <td><span class="badge badge--${photo.isPaid ? 'success' : 'warning'}">${photo.isPaid ? 'Pagada' : 'Pendiente'}</span></td>
+                        <td>
+                            <button class="btn-icon" onclick="deletePhoto('${photo.id}')" title="Eliminar">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Cargar usuarios
+        function loadUsers() {
+            const users = DB.getUsers().filter(u => u.role !== 'admin');
+            const tbody = document.getElementById('usersTableBody');
+            
+            tbody.innerHTML = users.map(user => {
+                const photoCount = DB.getPhotosByUser(user.id).length;
+                return `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.country || '-'}</td>
+                        <td><span class="badge">${user.role}</span></td>
+                        <td>${photoCount}</td>
+                        <td><span class="badge badge--${user.isActive ? 'success' : 'error'}">${user.isActive ? 'Activo' : 'Bloqueado'}</span></td>
+                        <td>
+                            <button class="btn-icon" onclick="toggleUser('${user.id}')" title="${user.isActive ? 'Bloquear' : 'Activar'}">
+                                ${user.isActive ? '🔒' : '🔓'}
+                            </button>
+                            <button class="btn-icon" onclick="deleteUser('${user.id}')" title="Eliminar">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Cargar todas las fotos
+        function loadAllPhotos() {
+            const photos = DB.getPhotos();
+            const container = document.getElementById('allPhotosGrid');
+            
+            container.innerHTML = photos.map(photo => {
+                const user = DB.getUserById(photo.userId);
+                return `
+                    <div class="admin-photo-card">
+                        <img src="${photo.thumbnailUrl}" alt="${photo.title}">
+                        <div class="admin-photo-info">
+                            <h4>${photo.title}</h4>
+                            <p>by ${user?.name || 'Unknown'}</p>
+                            <span class="badge badge--${photo.isPaid ? 'success' : 'warning'}">${photo.isPaid ? 'Pagada' : 'Pendiente'}</span>
+                        </div>
+                        <button class="btn-icon delete-btn" onclick="deletePhoto('${photo.id}')">🗑️</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Cargar pagos
+        function loadAllPayments() {
+            const payments = DB.getPayments().reverse();
+            const tbody = document.getElementById('paymentsTableBody');
+            
+            tbody.innerHTML = payments.map(payment => {
+                const user = DB.getUserById(payment.userId);
+                return `
+                    <tr>
+                        <td>#${payment.id.slice(-6)}</td>
+                        <td>${user?.name || 'Unknown'}</td>
+                        <td>$${payment.amount}</td>
+                        <td><span class="badge badge--${payment.status}">${payment.status}</span></td>
+                        <td>${new Date(payment.createdAt).toLocaleDateString()}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Cargar ranking
+        function loadRanking(category) {
+            const photos = category === 'all' 
+                ? DB.getOverallRanking(20)
+                : DB.getRankingByCategory(category, 20);
+            
+            const container = document.getElementById('rankingContent');
+            
+            if (photos.length === 0) {
+                container.innerHTML = '<p class="empty-state">No hay fotos con votos en esta categoría</p>';
+                return;
+            }
+            
+            container.innerHTML = photos.map((photo, index) => {
+                const user = DB.getUserById(photo.userId);
+                return `
+                    <div class="ranking-item">
+                        <span class="ranking-position">${index + 1}</span>
+                        <img src="${photo.thumbnailUrl}" alt="" class="ranking-thumb">
+                        <div class="ranking-info">
+                            <h4>${photo.title}</h4>
+                            <p>by ${user?.name || 'Unknown'}</p>
+                        </div>
+                        <div class="ranking-score">
+                            <span class="score-value">${photo.averageScore}</span>
+                            <span class="score-label">${photo.voteCount} votos</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Tabs de ranking
+        document.querySelectorAll('.ranking-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.ranking-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                loadRanking(tab.dataset.category);
+            });
+        });
+        
+        // Acciones
+        function toggleUser(userId) {
+            Admin.toggleUserStatus(userId);
+            loadUsers();
+        }
+        
+        function deleteUser(userId) {
+            if (confirm('¿Eliminar este usuario y todas sus fotos?')) {
+                DB.deleteUser(userId);
+                loadUsers();
+                loadStats();
+            }
+        }
+        
+        function deletePhoto(photoId) {
+            if (confirm('¿Eliminar esta foto?')) {
+                DB.deletePhoto(photoId);
+                loadRecentPhotos();
+                loadAllPhotos();
+                loadStats();
+            }
+        }
+        
+        function exportData(type) {
+            Admin.exportData(type);
+        }
+        
+        // Inicializar
+        loadStats();
+        loadRecentPhotos();
+    </script>
+</body>
+</html>

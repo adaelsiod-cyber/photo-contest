@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | International Photography Awards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-left">
+            <a href="../index.html" class="auth-logo">
+                <span class="logo-mark">◉</span>
+                <span class="logo-text">IPA</span>
+            </a>
+            <div class="auth-hero">
+                <h1>Bienvenido de vuelta</h1>
+                <p>Continúa tu camino hacia el reconocimiento internacional</p>
+            </div>
+            <div class="auth-stats">
+                <div class="auth-stat">
+                    <span class="auth-stat-number">$100K</span>
+                    <span class="auth-stat-label">En premios</span>
+                </div>
+                <div class="auth-stat">
+                    <span class="auth-stat-number">150+</span>
+                    <span class="auth-stat-label">Países</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h2 class="auth-title">Iniciar Sesión</h2>
+                <p class="auth-subtitle">¿No tienes cuenta? <a href="register.html">Regístrate</a></p>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="tu@email.com" autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <span class="btn-text">Iniciar Sesión</span>
+                        <span class="btn-loader" style="display: none;">Cargando...</span>
+                    </button>
+                </form>
+                
+                <div class="auth-demo">
+                    <p class="auth-demo-title">Cuentas de demo:</p>
+                    <div class="demo-accounts">
+                        <button class="demo-btn" data-email="admin@ipa.com" data-password="admin123">
+                            👤 Admin
+                        </button>
+                        <button class="demo-btn" data-email="judge1@ipa.com" data-password="judge123">
+                            ⚖️ Jurado
+                        </button>
+                        <button class="demo-btn" data-email="photographer@demo.com" data-password="photo123">
+                            📷 Fotógrafo
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="authMessage" class="auth-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Redirigir si ya está logueado
+        if (Auth.isLoggedIn()) {
+            const redirect = new URLSearchParams(window.location.search).get('redirect');
+            window.location.href = redirect || 'dashboard.html';
+        }
+        
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoader = btn.querySelector('.btn-loader');
+            const messageEl = document.getElementById('authMessage');
+            
+            // Loading state
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+            messageEl.style.display = 'none';
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const result = await Auth.login(email, password);
+            
+            if (result.success) {
+                // Redirigir según rol
+                let redirect = '../index.html';
+                if (result.user.role === 'admin') redirect = 'admin.html';
+                else if (result.user.role === 'judge') redirect = 'judge.html';
+                else redirect = 'dashboard.html';
+                
+                window.location.href = redirect;
+            } else {
+                messageEl.textContent = result.error;
+                messageEl.className = 'auth-message auth-message--error';
+                messageEl.style.display = 'block';
+                
+                btn.disabled = false;
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+            }
+        });
+        
+        // Demo accounts
+        document.querySelectorAll('.demo-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('email').value = btn.dataset.email;
+                document.getElementById('password').value = btn.dataset.password;
+            });
+        });
+    </script>
+</body>
+</html>

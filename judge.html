@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Jurado | IPA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/judge.css">
+</head>
+<body>
+    <nav class="nav nav--dashboard" id="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <span class="logo-mark">◉</span>
+                <span class="logo-text">IPA Jurado</span>
+            </a>
+            <div class="nav-user">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn--outline-dark btn--small">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard judge-dashboard">
+        <div class="judge-header">
+            <h1>Evaluación de Fotografías</h1>
+            <div class="judge-progress">
+                <span id="votedCount">0</span> / <span id="totalCount">0</span> fotos evaluadas
+            </div>
+        </div>
+
+        <div class="judge-filters">
+            <button class="filter-btn active" data-category="all">Todas</button>
+            <button class="filter-btn" data-category="portrait">Retrato</button>
+            <button class="filter-btn" data-category="landscape">Paisaje</button>
+            <button class="filter-btn" data-category="street">Street</button>
+            <button class="filter-btn" data-category="nature">Naturaleza</button>
+            <button class="filter-btn" data-category="architecture">Arquitectura</button>
+            <button class="filter-btn" data-category="fineart">Fine Art</button>
+        </div>
+
+        <div class="judge-status">
+            <label class="status-toggle">
+                <input type="checkbox" id="showVoted" checked>
+                <span>Mostrar fotos ya votadas</span>
+            </label>
+        </div>
+
+        <div id="photosGrid" class="judge-photos-grid">
+            <!-- Photos will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Voting Modal -->
+    <div id="votingModal" class="voting-modal">
+        <div class="voting-modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="voting-layout">
+                <div class="voting-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="voting-panel">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalAuthor"></p>
+                    <p id="modalDescription"></p>
+                    
+                    <div class="voting-section">
+                        <h3>Tu puntuación</h3>
+                        <div class="score-selector">
+                            <button class="score-btn" data-score="1">1</button>
+                            <button class="score-btn" data-score="2">2</button>
+                            <button class="score-btn" data-score="3">3</button>
+                            <button class="score-btn" data-score="4">4</button>
+                            <button class="score-btn" data-score="5">5</button>
+                            <button class="score-btn" data-score="6">6</button>
+                            <button class="score-btn" data-score="7">7</button>
+                            <button class="score-btn" data-score="8">8</button>
+                            <button class="score-btn" data-score="9">9</button>
+                            <button class="score-btn" data-score="10">10</button>
+                        </div>
+                        <div class="score-labels">
+                            <span>Deficiente</span>
+                            <span>Excelente</span>
+                        </div>
+                    </div>
+                    
+                    <div class="comment-section">
+                        <h3>Comentario (opcional)</h3>
+                        <textarea id="voteComment" rows="3" placeholder="Observaciones sobre esta fotografía..."></textarea>
+                    </div>
+                    
+                    <button id="submitVote" class="btn btn--primary btn--full">Guardar Voto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Verificar jurado
+        if (!Auth.isJudge() && !Auth.isAdmin()) {
+            alert('Acceso denegado');
+            window.location.href = '../index.html';
+        }
+        
+        document.getElementById('userName').textContent = Auth.currentUser.name;
+        document.getElementById('logoutBtn').addEventListener('click', () => Auth.logout());
+        
+        let currentPhoto = null;
+        let selectedScore = null;
+        let currentFilter = 'all';
+        
+        // Cargar fotos
+        function loadPhotos() {
+            const showVoted = document.getElementById('showVoted').checked;
+            let photos = currentFilter === 'all' 
+                ? DB.getPhotos()
+                : DB.getPhotosByCategory(currentFilter);
+            
+            // Filtrar solo pagadas
+            photos = photos.filter(p => p.isPaid);
+            
+            const totalCount = photos.length;
+            const votedCount = photos.filter(p => {
+                const vote = Voting.getMyVote(p.id);
+                return vote !== null;
+            }).length;
+            
+            document.getElementById('votedCount').textContent = votedCount;
+            document.getElementById('totalCount').textContent = totalCount;
+            
+            if (!showVoted) {
+                photos = photos.filter(p => Voting.getMyVote(p.id) === null);
+            }
+            
+            const container = document.getElementById('photosGrid');
+            
+            if (photos.length === 0) {
+                container.innerHTML = '<p class="empty-state">No hay fotos para evaluar en esta categoría</p>';
+                return;
+            }
+            
+            container.innerHTML = photos.map(photo => {
+                const user = DB.getUserById(photo.userId);
+                const myVote = Voting.getMyVote(photo.id);
+                const isVoted = myVote !== null;
+                
+                return `
+                    <div class="judge-photo-card ${isVoted ? 'voted' : ''}" onclick="openVoting('${photo.id}')">
+                        <div class="photo-image">
+                            <img src="${photo.thumbnailUrl}" alt="${photo.title}">
+                            ${isVoted ? `<span class="vote-badge">★ ${myVote.score}</span>` : ''}
+                        </div>
+                        <div class="photo-info">
+                            <h4>${photo.title}</h4>
+                            <p>by ${user?.name || 'Unknown'}</p>
+                            <span class="photo-category">${CONFIG.CATEGORIES.find(c => c.id === photo.category)?.name}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Abrir modal de votación
+        function openVoting(photoId) {
+            currentPhoto = DB.getPhotoById(photoId);
+            const user = DB.getUserById(currentPhoto.userId);
+            const myVote = Voting.getMyVote(photoId);
+            
+            document.getElementById('modalImage').src = currentPhoto.imageUrl;
+            document.getElementById('modalTitle').textContent = currentPhoto.title;
+            document.getElementById('modalAuthor').textContent = 'Por ' + (user?.name || 'Unknown');
+            document.getElementById('modalDescription').textContent = currentPhoto.description || 'Sin descripción';
+            document.getElementById('voteComment').value = myVote?.comment || '';
+            
+            // Resetear selección
+            selectedScore = myVote?.score || null;
+            updateScoreButtons();
+            
+            document.getElementById('votingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('votingModal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentPhoto = null;
+            selectedScore = null;
+        }
+        
+        // Actualizar botones de puntuación
+        function updateScoreButtons() {
+            document.querySelectorAll('.score-btn').forEach(btn => {
+                const score = parseInt(btn.dataset.score);
+                btn.classList.toggle('selected', score === selectedScore);
+            });
+        }
+        
+        // Seleccionar puntuación
+        document.querySelectorAll('.score-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedScore = parseInt(btn.dataset.score);
+                updateScoreButtons();
+            });
+        });
+        
+        // Enviar voto
+        document.getElementById('submitVote').addEventListener('click', async () => {
+            if (selectedScore === null) {
+                alert('Selecciona una puntuación');
+                return;
+            }
+            
+            const comment = document.getElementById('voteComment').value;
+            const result = await Voting.vote(currentPhoto.id, selectedScore, comment);
+            
+            if (result.success) {
+                closeModal();
+                loadPhotos();
+            } else {
+                alert(result.error);
+            }
+        });
+        
+        // Filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.category;
+                loadPhotos();
+            });
+        });
+        
+        // Toggle mostrar votadas
+        document.getElementById('showVoted').addEventListener('change', loadPhotos);
+        
+        // Cerrar modal al hacer click fuera
+        document.getElementById('votingModal').addEventListener('click', (e) => {
+            if (e.target.id === 'votingModal') closeModal();
+        });
+        
+        // Tecla ESC para cerrar
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Inicializar
+        loadPhotos();
+    </script>
+</body>
+</html>

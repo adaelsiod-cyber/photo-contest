@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="International Photography Awards - El concurso de fotografía más prestigioso del mundo. Premios en metálico, reconocimiento internacional y exposición global.">
+    <title>IPA | International Photography Awards 2024</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-mark">◉</span>
+                <span class="logo-text">IPA</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">El Concurso</a></li>
+                <li><a href="#categories" class="nav-link">Categorías</a></li>
+                <li><a href="#prizes" class="nav-link">Premios</a></li>
+                <li><a href="#jury" class="nav-link">Jurado</a></li>
+                <li><a href="pages/login.html" class="nav-link nav-link--highlight">Participar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-eyebrow">International Photography Awards 2024</span>
+            <h1 class="hero-title">
+                Captura la grandeza.<br>
+                <span class="hero-title--accent">Deja tu huella.</span>
+            </h1>
+            <p class="hero-subtitle">
+                El concurso de fotografía más prestigioso del mundo.<br>
+                $100,000 en premios. Reconocimiento internacional. Exposición global.
+            </p>
+            <div class="hero-ctas">
+                <a href="pages/register.html" class="btn btn--primary">Participar Ahora</a>
+                <a href="#about" class="btn btn--secondary">Conocer Más</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">$100K</span>
+                    <span class="stat-label">En Premios</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Países</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Fotógrafos</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Featured Gallery -->
+    <section class="featured">
+        <div class="section-header">
+            <span class="section-eyebrow">Galería Destacada</span>
+            <h2 class="section-title">Trabajos premiados 2023</h2>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-item featured-item--large">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Winner 2023" loading="lazy">
+                <div class="featured-overlay">
+                    <span class="featured-category">Paisaje</span>
+                    <h3 class="featured-title">Amanecer en los Alpes</h3>
+                    <span class="featured-author">Marco Rossi · Italia</span>
+                </div>
+            </div>
+            <div class="featured-item">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80" alt="Portrait Winner" loading="lazy">
+                <div class="featured-overlay">
+                    <span class="featured-category">Retrato</span>
+                    <h3 class="featured-title">Miradas del Alma</h3>
+                    <span class="featured-author">Yuki Tanaka · Japón</span>
+                </div>
+            </div>
+            <div class="featured-item">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80" alt="Street Winner" loading="lazy">
+                <div class="featured-overlay">
+                    <span class="featured-category">Street</span>
+                    <h3 class="featured-title">Tokyo Nights</h3>
+                    <span class="featured-author">Kenji Sato · Japón</span>
+                </div>
+            </div>
+            <div class="featured-item">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Nature Winner" loading="lazy">
+                <div class="featured-overlay">
+                    <span class="featured-category">Naturaleza</span>
+                    <h3 class="featured-title">Niebla Matinal</h3>
+                    <span class="featured-author">Sarah Chen · USA</span>
+                </div>
+            </div>
+            <div class="featured-item">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80" alt="Architecture Winner" loading="lazy">
+                <div class="featured-overlay">
+                    <span class="featured-category">Arquitectura</span>
+                    <h3 class="featured-title">Líneas Urbanas</h3>
+                    <span class="featured-author">Lucas Müller · Alemania</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <span class="section-eyebrow">El Concurso</span>
+                <h2 class="section-title">20 años de excelencia fotográfica</h2>
+                <p class="about-text">
+                    Desde 2004, los International Photography Awards han reconocido a los mejores 
+                    fotógrafos del mundo. Nuestro jurado, compuesto por editores de National Geographic, 
+                    TIME y Magnum Photos, evalúa cada imagen con los más altos estándares.
+                </p>
+                <p class="about-text">
+                    Participar en IPA no es solo un concurso. Es una oportunidad de ser descubierto, 
+                    de exhibir tu trabajo en galerías internacionales y de conectar con los líderes 
+                    de la industria.
+                </p>
+                <div class="about-features">
+                    <div class="feature">
+                        <span class="feature-icon">✦</span>
+                        <span class="feature-text">Jurado de clase mundial</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">✦</span>
+                        <span class="feature-text">Exposición internacional</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">✦</span>
+                        <span class="feature-text">Certificación oficial</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="visual-card">
+                    <span class="visual-number">20</span>
+                    <span class="visual-label">Años de historia</span>
+                </div>
+                <div class="visual-card">
+                    <span class="visual-number">500K+</span>
+                    <span class="visual-label">Fotos evaluadas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="section-header section-header--center">
+            <span class="section-eyebrow">Categorías</span>
+            <h2 class="section-title">Encuentra tu especialidad</h2>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">📷</div>
+                <h3 class="category-name">Retrato</h3>
+                <p class="category-desc">Expresiones, emociones y la esencia humana</p>
+                <span class="category-prize">$15,000 primer premio</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🏔️</div>
+                <h3 class="category-name">Paisaje</h3>
+                <p class="category-desc">Naturaleza, urbano y fotografía aérea</p>
+                <span class="category-prize">$15,000 primer premio</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🏙️</div>
+                <h3 class="category-name">Street</h3>
+                <p class="category-desc">Vida cotidiana, cultura y documental</p>
+                <span class="category-prize">$10,000 primer premio</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🦁</div>
+                <h3 class="category-name">Naturaleza</h3>
+                <p class="category-desc">Fauna, flora y conservación</p>
+                <span class="category-prize">$10,000 primer premio</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🏛️</div>
+                <h3 class="category-name">Arquitectura</h3>
+                <p class="category-desc">Diseño, estructuras y espacios</p>
+                <span class="category-prize">$10,000 primer premio</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3 class="category-name">Fine Art</h3>
+                <p class="category-desc">Conceptual, abstracto y experimental</p>
+                <span class="category-prize">$10,000 primer premio</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section class="prizes" id="prizes">
+        <div class="prizes-container">
+            <div class="prizes-content">
+                <span class="section-eyebrow">Premios</span>
+                <h2 class="section-title">$100,000 en premios</h2>
+                <p class="prizes-intro">
+                    Además del reconocimiento internacional, los ganadores reciben 
+                    premios en metálico y oportunidades únicas de exposición.
+                </p>
+                <div class="prize-list">
+                    <div class="prize-item prize-item--grand">
+                        <span class="prize-rank">Gran Premio</span>
+                        <span class="prize-amount">$25,000</span>
+                        <span class="prize-bonus">+ Exposición en Nueva York</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">1° por categoría</span>
+                        <span class="prize-amount">$10,000 - $15,000</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">2° por categoría</span>
+                        <span class="prize-amount">$3,000</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">3° por categoría</span>
+                        <span class="prize-amount">$1,500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="prizes-visual">
+                <div class="trophy-display">
+                    <span class="trophy-icon">🏆</span>
+                    <span class="trophy-text">IPA 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <div class="section-header section-header--center">
+            <span class="section-eyebrow">Calendario</span>
+            <h2 class="section-title">Fechas importantes</h2>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-item timeline-item--active">
+                <span class="timeline-date">Ene 15</span>
+                <span class="timeline-event">Apertura de inscripciones</span>
+                <span class="timeline-status">Abierto</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">Mar 31</span>
+                <span class="timeline-event">Early Bird deadline</span>
+                <span class="timeline-status">$25 por foto</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">May 31</span>
+                <span class="timeline-event">Deadline regular</span>
+                <span class="timeline-status">$35 por foto</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">Jun 30</span>
+                <span class="timeline-event">Cierre final</span>
+                <span class="timeline-status">$45 por foto</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">Ago 15</span>
+                <span class="timeline-event">Anuncio de ganadores</span>
+                <span class="timeline-status">Ceremonia virtual</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2 class="cta-title">Tu próxima gran foto te espera</h2>
+            <p class="cta-text">
+                Inscripciones abiertas hasta el 30 de junio.<br>
+                Early bird: $25 por fotografía.
+            </p>
+            <a href="pages/register.html" class="btn btn--primary btn--large">Participar Ahora</a>
+            <span class="cta-note">Proceso de inscripción en 3 minutos</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <span class="logo-mark">◉</span>
+                    <span class="logo-text">IPA</span>
+                </a>
+                <p class="footer-tagline">International Photography Awards</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Concurso</h4>
+                    <ul>
+                        <li><a href="#about">Sobre IPA</a></li>
+                        <li><a href="#categories">Categorías</a></li>
+                        <li><a href="#prizes">Premios</a></li>
+                        <li><a href="#jury">Jurado</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Participar</h4>
+                    <ul>
+                        <li><a href="pages/register.html">Inscribirse</a></li>
+                        <li><a href="pages/login.html">Mi cuenta</a></li>
+                        <li><a href="#">Reglas</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="mailto:info@ipa.com">info@ipa.com</a></li>
+                        <li><a href="#">Prensa</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 International Photography Awards. Todos los derechos reservados.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Twitter">TW</a>
+                <a href="#" aria-label="Facebook">FB</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>
