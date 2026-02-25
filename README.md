@@ -1,7 +1,7 @@
 # International Photography Awards (IPA)
 ## Plataforma de Concurso de Fotografía - Versión Empresarial
 
-🌐 **Demo en vivo**: https://nf6afp6wxsc3u.ok.kimi.link
+🌐 **Demo en vivo**: https://photo-contests.netlify.app/
 
 ---
 
